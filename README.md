@@ -1,134 +1,58 @@
-UPI Fraud Detection & Risk Intelligence Dashboard
-📌 Overview
+# UPI Fraud Detection & Risk Analytics
 
-This project is an end-to-end data analytics and fraud detection system designed to identify high-risk UPI transactions using Python, SQL, Streamlit, and Power BI. It simulates a real-world banking fraud monitoring solution by integrating ETL pipelines, advanced SQL queries, and interactive dashboards for operational and executive-level analysis.
+An end-to-end data analytics project for analyzing UPI transactions, identifying fraudulent transactions, evaluating risk factors, and visualizing fraud patterns using Python, MySQL, SQL, Streamlit, and Power BI.
 
-🏗️ Architecture
-CSV Dataset  
-   ↓  
-Python ETL (Pandas + SQLAlchemy)  
-   ↓  
-MySQL Database (Normalized Tables)  
-   ↓  
-Advanced SQL Queries  
-   ↓  
-Streamlit Dashboard (Live Risk Monitoring)  
-   ↓  
-Power BI Dashboard (Strategic Analytics & DAX)
+## 📌 Project Overview
 
-⚙️ Tech Stack
+Digital payment systems such as UPI generate a large volume of transactions every day. Detecting suspicious transactions and understanding fraud patterns is important for improving payment security.
 
-Python (Pandas, Streamlit, Plotly, SQLAlchemy)
+This project analyzes UPI transaction data and provides:
 
-MySQL
+- Transaction-level fraud analysis
+- Fraud risk scoring
+- City-wise fraud analysis
+- Transaction-type analysis
+- Payment-mode analysis
+- Device and location risk analysis
+- Interactive Streamlit dashboard
+- MySQL-based data storage and analysis
+- Power BI dashboard for business insights
 
-SQL (Advanced Analytics)
+## 🛠️ Technologies Used
 
-Power BI (DAX, Visual Analytics)
+| Technology | Purpose |
+|------------|---------|
+| Python | Data processing and ETL |
+| Pandas | Data cleaning and analysis |
+| Streamlit | Interactive dashboard |
+| Plotly | Data visualization |
+| MySQL | Database storage |
+| SQL | Fraud analysis queries |
+| SQLAlchemy | Python-MySQL connection |
+| PyMySQL | MySQL database driver |
+| Power BI | Business intelligence dashboard |
 
-GitHub
+## 📂 Project Structure
 
-📂 Project Structure
-upi-fraud-detection/
+upi-fraud-detection-analytics/
 │
 ├── data/
 │   └── upi_fraud_detection_dataset.csv
 │
-├── sql/
-│   └── fraud_analysis_queries.sql
+├── documents/
+│   ├── Python_dashboard_streamlit.pdf
+│   └── powerbi_dashboard.png
+│
+├── powerbi/
+│   └── upi_fraud_dashboard.pbix
 │
 ├── python/
 │   ├── etl_to_mysql.py
 │   └── streamlit_dashboard.py
 │
-├── powerbi/
-│   └── upi_fraud_dashboard.pbix
+├── sql/
+│   └── fraud_analysis_queries.sql.sql
 │
-├── screenshots/
-│   ├── streamlit_dashboard.png
-│   └── powerbi_dashboard.png
-│
+├── .gitignore
 └── README.md
 
-🔍 Key Features
-
-Fraud Risk Scoring Engine
-
-City-Based Fraud Heatmap (India Map)
-
-Payment Mode Risk Profiling
-
-Real-Time KPI Monitoring
-
-Advanced DAX Measures
-
-High-Risk Transaction Flagging
-
-📊 Dashboards
-🖥️ Streamlit (Operational View)
-
-Live Filters: City, Risk Score, Amount, Fraud Status
-
-KPIs: Fraud Rate, Avg Risk, High-Risk Cases
-
-Risk Heatmap
-
-Trend & Bubble Charts
-
-📈 Power BI (Executive View)
-
-Fraud % (DAX)
-
-Risk Index
-
-City Risk Rankings
-
-Time-Based Fraud Trends
-
-Risk Segmentation
-
-🛠️ Setup Instructions
-1️⃣ Install Dependencies
-pip install pandas streamlit plotly sqlalchemy pymysql
-
-2️⃣ Run ETL Pipeline
-python etl_to_mysql.py
-
-3️⃣ Launch Dashboard
-streamlit run streamlit_dashboard.py
-
-4️⃣ Open Power BI
-
-Open upi_fraud_dashboard.pbix
-
-Refresh MySQL data source
-
-📌 Business Use Case
-
-Designed for:
-
-Banks
-
-FinTech Companies
-
-Fraud & Risk Teams
-
-Data Analysts
-
-Compliance Teams
-
-🚀 Future Scope
-
-ML Fraud Prediction Model
-
-Cloud Deployment
-
-Live Payment API Integration
-
-Automated Alerts
-
-👩‍💻 Author
-
-Hemalatha G
-Entry-Level Data Analyst
-Skilled in Python | SQL | Power BI | Data Analytics | Fraud Intelligence
