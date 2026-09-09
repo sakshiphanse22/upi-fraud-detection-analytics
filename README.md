@@ -56,3 +56,12 @@ upi-fraud-detection-analytics/
 ├── .gitignore
 └── README.md
 
+<img width="1600" height="792" alt="IMG-20260909-WA0000 (1)" src="https://github.com/user-attachments/assets/d6012203-6b93-4930-89ca-a37d7d3a3ef7" />
+<img width="1600" height="740" alt="IMG-20260909-WA0001" src="https://github.com/user-attachments/assets/937190c1-aa96-4e1c-9097-e504e104a6b5" />
+<img width="1600" height="626" alt="IMG-20260909-WA0002" src="https://github.com/user-attachments/assets/2a3a702f-9de7-4640-97b0-902464668619" />
+<img width="1383" height="651" alt="IMG-20260909-WA0003" src="https://github.com/user-attachments/assets/6cf2e92f-3b85-4e14-85be-3fdda4992d63" />
+<img width="1447" height="902" alt="IMG-20260909-WA0004" src="https://github.com/user-attachments/assets/54dc0834-5fb1-4c19-a92e-d1c644e53788" />
+<img width="1338" height="590" alt="IMG-20260909-WA0005" src="https://github.com/user-attachments/assets/74c6e12a-5f52-40f5-9abc-554c0b44831e" />
+<img width="1372" height="870" alt="IMG-20260909-WA0012" src="https://github.com/user-attachments/assets/4d80be2c-a41f-4d16-9d41-6e5149515cc3" />
+<img width="1312" height="801" alt="IMG-20260909-WA0013" src="https://github.com/user-attachments/assets/bd419885-ead1-46ca-a98b-030dd1160bc4" />
+
