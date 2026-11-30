@@ -84,6 +84,27 @@ The interactive dashboard provides:
 - Transaction filtering by city, amount, fraud status, and risk score.
 - ML-based fraud probability prediction through an interactive input form.
 
+<img width="940" height="440" alt="image" src="https://github.com/user-attachments/assets/3a8685e1-4b6c-4943-86a8-8aea2b621091" />
+<img width="940" height="449" alt="image" src="https://github.com/user-attachments/assets/6814c9be-ed06-4c53-a90c-64e5e1a91d88" />
+<img width="940" height="383" alt="image" src="https://github.com/user-attachments/assets/b2fb5f30-6598-400f-9628-31420c661d70" />
+<img width="940" height="450" alt="image" src="https://github.com/user-attachments/assets/bf22cd45-0a2f-46dd-979e-bedf8ec57ca1" />
+<img width="940" height="236" alt="image" src="https://github.com/user-attachments/assets/cba17a1d-7a99-4080-a950-b493baee30a9" />
+<img width="940" height="589" alt="image" src="https://github.com/user-attachments/assets/fc8aa2da-fe57-48c8-b4b5-cea25071bca3" />
+<img width="940" height="581" alt="image" src="https://github.com/user-attachments/assets/15510dd8-e09f-4ca9-9fe6-3f54746bb829" />
+<img width="940" height="271" alt="image" src="https://github.com/user-attachments/assets/0cc0da54-c36f-4f36-9b51-35e56298edaa" />
+<img width="940" height="604" alt="image" src="https://github.com/user-attachments/assets/f279b42d-6ae4-46ad-b29b-b41168c02f52" />
+<img width="940" height="512" alt="image" src="https://github.com/user-attachments/assets/d0abf77f-8dd0-4e55-b9ac-7087d269583f" />
+<img width="940" height="252" alt="image" src="https://github.com/user-attachments/assets/12b6b829-3fea-4d56-87cb-f3b53de69c38" />
+
+
+
+
+
+
+
+
+
+
 ## Project Structure
 
 ```text
@@ -150,9 +171,6 @@ The dashboard will open in your browser.
 - Improve fraud detection while reducing false positives.
 - Explore cloud-based deployment and scalable data processing.
 
-## Disclaimer
-
-This is an educational portfolio project built for data analytics and machine learning practice. It is not connected to a live UPI payment system and should not be used for real-world financial decisions or fraud prevention.
 
 ## Author
 
