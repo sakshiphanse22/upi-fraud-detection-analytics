@@ -1,23 +1,26 @@
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+import joblib
 from pathlib import Path
 
-# =============================
-# Page Config
-# =============================
+# =====================================================
+# 1. PAGE CONFIGURATION
+# =====================================================
 st.set_page_config(
     page_title="UPI Fraud Detection Dashboard",
     page_icon="🚨",
     layout="wide"
 )
 
-# =============================
-# Load Data
-# =============================
+
+# =====================================================
+# 2. LOAD DATASET
+# =====================================================
 @st.cache_data
 def load_data():
-    # Project root = .../UPI-Fraud-Detection-Risk-Analysis-main
+
     base_dir = Path(__file__).resolve().parent.parent
     csv_file = base_dir / "data" / "upi_fraud_detection_dataset.csv"
 
@@ -34,24 +37,36 @@ def load_data():
         "Location_Risk_Score", "Fraud_Score", "Fraudulent"
     ]
 
-    missing_columns = [col for col in required_columns if col not in df.columns]
+    missing_columns = [
+        col for col in required_columns if col not in df.columns
+    ]
+
     if missing_columns:
-        st.error(f"Missing columns in dataset: {', '.join(missing_columns)}")
+        st.error(
+            f"Missing columns in dataset: {', '.join(missing_columns)}"
+        )
         st.stop()
 
     df["Transaction_Timestamp"] = pd.to_datetime(
         df["Transaction_Timestamp"], errors="coerce"
     )
+
     df["Transaction_Amount_INR"] = pd.to_numeric(
         df["Transaction_Amount_INR"], errors="coerce"
     )
-    df["Fraud_Score"] = pd.to_numeric(df["Fraud_Score"], errors="coerce")
+
+    df["Fraud_Score"] = pd.to_numeric(
+        df["Fraud_Score"], errors="coerce"
+    )
 
     df["Date"] = df["Transaction_Timestamp"].dt.date
     df["Hour"] = df["Transaction_Timestamp"].dt.hour
 
     # Support both 0/1 and Yes/No fraud values.
-    fraud_values = df["Fraudulent"].astype(str).str.strip().str.lower()
+    fraud_values = (
+        df["Fraudulent"].astype(str).str.strip().str.lower()
+    )
+
     df["Fraudulent"] = fraud_values.map({
         "1": "Yes",
         "0": "No",
@@ -63,19 +78,24 @@ def load_data():
         "no": "No"
     }).fillna("No")
 
-    for column in ["City", "Transaction_Type", "Device_Type", "Payment_Mode"]:
+    for column in [
+        "City", "Transaction_Type", "Device_Type", "Payment_Mode"
+    ]:
         df[column] = df[column].fillna("Unknown")
 
-    df = df.dropna(subset=["Transaction_Amount_INR", "Fraud_Score"])
+    df = df.dropna(
+        subset=["Transaction_Amount_INR", "Fraud_Score"]
+    )
 
     return df
 
 
 df = load_data()
 
-# =============================
-# Sidebar Filters
-# =============================
+
+# =====================================================
+# 3. SIDEBAR FILTERS
+# =====================================================
 st.sidebar.title("🔍 Fraud Filters")
 
 min_amount = int(df["Transaction_Amount_INR"].min())
@@ -102,6 +122,7 @@ fraud_filter = st.sidebar.multiselect(
 
 score_min = float(df["Fraud_Score"].min())
 score_max = float(df["Fraud_Score"].max())
+
 score_default = min(max(0.0, score_min), score_max)
 
 risk_threshold = st.sidebar.slider(
@@ -111,9 +132,10 @@ risk_threshold = st.sidebar.slider(
     score_default
 )
 
-# =============================
-# Apply Filters
-# =============================
+
+# =====================================================
+# 4. APPLY FILTERS
+# =====================================================
 filtered_df = df[
     (df["Transaction_Amount_INR"] >= amount_range[0]) &
     (df["Transaction_Amount_INR"] <= amount_range[1]) &
@@ -122,22 +144,41 @@ filtered_df = df[
     (df["Fraud_Score"] >= risk_threshold)
 ].copy()
 
-# =============================
-# Dashboard Title
-# =============================
-st.title("🚨 UPI Fraud Detection & Risk Intelligence Dashboard")
-st.caption("Interactive analysis of UPI transactions, fraud patterns and risk scores")
 
-# =============================
-# KPI Section
-# =============================
+# =====================================================
+# 5. DASHBOARD TITLE
+# =====================================================
+st.title("🚨 UPI Fraud Detection & Risk Intelligence Dashboard")
+
+st.caption(
+    "Interactive analysis of UPI transactions, fraud patterns and risk scores"
+)
+
+
+# =====================================================
+# 6. KPI SECTION
+# =====================================================
 col1, col2, col3, col4, col5 = st.columns(5)
 
 total_txn = len(filtered_df)
-fraud_txn = (filtered_df["Fraudulent"] == "Yes").sum()
-fraud_rate = round((fraud_txn / total_txn) * 100, 2) if total_txn else 0
-avg_risk = round(filtered_df["Fraud_Score"].mean(), 2) if total_txn else 0
-high_risk = (filtered_df["Fraud_Score"] >= 70).sum()
+
+fraud_txn = (
+    filtered_df["Fraudulent"] == "Yes"
+).sum()
+
+fraud_rate = (
+    round((fraud_txn / total_txn) * 100, 2)
+    if total_txn else 0
+)
+
+avg_risk = (
+    round(filtered_df["Fraud_Score"].mean(), 2)
+    if total_txn else 0
+)
+
+high_risk = (
+    filtered_df["Fraud_Score"] >= 70
+).sum()
 
 col1.metric("💳 Total Transactions", total_txn)
 col2.metric("🚨 Fraud Transactions", int(fraud_txn))
@@ -148,12 +189,16 @@ col5.metric("🔥 High Risk Cases", int(high_risk))
 st.markdown("---")
 
 if filtered_df.empty:
-    st.warning("No transactions match the selected filters. Please adjust the sidebar filters.")
+    st.warning(
+        "No transactions match the selected filters. "
+        "Please adjust the sidebar filters."
+    )
     st.stop()
 
-# =============================
-# Fraud by City
-# =============================
+
+# =====================================================
+# 7. FRAUD RISK BY CITY
+# =====================================================
 st.subheader("🌍 Fraud Risk by City")
 
 city_risk = (
@@ -174,12 +219,17 @@ fig_city = px.bar(
     color="Transactions",
     title="Top Risk Cities"
 )
-fig_city.update_layout(yaxis={"categoryorder": "total ascending"})
+
+fig_city.update_layout(
+    yaxis={"categoryorder": "total ascending"}
+)
+
 st.plotly_chart(fig_city, use_container_width=True)
 
-# =============================
-# Fraud Score Trend
-# =============================
+
+# =====================================================
+# 8. FRAUD SCORE TREND OVER TIME
+# =====================================================
 st.subheader("📈 Fraud Score Trend Over Time")
 
 daily_risk = (
@@ -196,11 +246,13 @@ fig_trend = px.line(
     markers=True,
     title="Daily Average Fraud Risk Score"
 )
+
 st.plotly_chart(fig_trend, use_container_width=True)
 
-# =============================
-# Transaction Type Distribution
-# =============================
+
+# =====================================================
+# 9. TRANSACTION TYPE DISTRIBUTION
+# =====================================================
 st.subheader("💼 Fraud by Transaction Type")
 
 type_dist = (
@@ -216,11 +268,13 @@ fig_type = px.pie(
     hole=0.5,
     title="Transaction Type Distribution"
 )
+
 st.plotly_chart(fig_type, use_container_width=True)
 
-# =============================
-# Payment Mode Risk
-# =============================
+
+# =====================================================
+# 10. PAYMENT MODE RISK ANALYSIS
+# =====================================================
 st.subheader("📲 Payment Mode Risk Analysis")
 
 view_mode = st.radio(
@@ -237,26 +291,40 @@ risk_cutoff = st.slider(
     help="Transactions at or above this score are treated as High Risk"
 )
 
-fraud_only = st.checkbox("Show Only Fraudulent Transactions", False)
+fraud_only = st.checkbox(
+    "Show Only Fraudulent Transactions", False
+)
 
 viz_df = filtered_df.copy()
+
 if fraud_only:
-    viz_df = viz_df[viz_df["Fraudulent"] == "Yes"]
+    viz_df = viz_df[
+        viz_df["Fraudulent"] == "Yes"
+    ]
 
 if viz_df.empty:
     st.info("No transactions match the Payment Mode filters.")
+
 else:
+
     viz_df["Risk_Level"] = viz_df["Fraud_Score"].apply(
-        lambda x: "High Risk" if x >= risk_cutoff else "Low / Medium Risk"
+        lambda x: (
+            "High Risk" if x >= risk_cutoff
+            else "Low / Medium Risk"
+        )
     )
 
     if view_mode == "Bar View":
+
         pay_risk = (
             viz_df.groupby("Payment_Mode")
             .agg(
                 Transactions=("Transaction_ID", "count"),
                 Avg_Risk=("Fraud_Score", "mean"),
-                High_Risk_Cases=("Risk_Level", lambda x: (x == "High Risk").sum())
+                High_Risk_Cases=(
+                    "Risk_Level",
+                    lambda x: (x == "High Risk").sum()
+                )
             )
             .reset_index()
             .sort_values("Avg_Risk", ascending=False)
@@ -272,6 +340,7 @@ else:
         )
 
     elif view_mode == "Bubble View":
+
         bubble_data = (
             viz_df.groupby("Payment_Mode")
             .agg(
@@ -295,6 +364,7 @@ else:
         )
 
     else:
+
         trend_data = (
             viz_df.dropna(subset=["Date"])
             .groupby(["Date", "Payment_Mode"])
@@ -316,11 +386,13 @@ else:
         hovermode="closest",
         margin=dict(l=20, r=20, t=60, b=20)
     )
+
     st.plotly_chart(fig, use_container_width=True)
 
-# =============================
-# Fraud Heatmap
-# =============================
+
+# =====================================================
+# 11. FRAUD HEATMAP - INDIA MAP
+# =====================================================
 st.subheader("🌌 Fraud Command Center (India Map)")
 
 heatmap_mode = st.radio(
@@ -345,6 +417,7 @@ if heatmap_mode == "Fraud Only":
         (map_df["Fraud_Score"] >= heatmap_cutoff)
     ]
 
+
 # City coordinates covering the cities commonly used in the dataset.
 city_coords = {
     "Mumbai": {"lat": 19.0760, "lon": 72.8777},
@@ -368,34 +441,45 @@ city_coords = {
 map_df["lat"] = map_df["City"].map(
     lambda x: city_coords.get(x, {}).get("lat")
 )
+
 map_df["lon"] = map_df["City"].map(
     lambda x: city_coords.get(x, {}).get("lon")
 )
+
 map_df = map_df.dropna(subset=["lat", "lon"])
 
 if map_df.empty:
+
     st.info("No mapped cities are available for the current filters.")
+
 else:
+
     if heatmap_mode == "Average Risk":
+
         map_data = (
             map_df.groupby(["City", "lat", "lon"])
             .agg(Value=("Fraud_Score", "mean"))
             .reset_index()
         )
+
         color_scale = "Turbo"
+
     else:
+
         map_data = (
             map_df.groupby(["City", "lat", "lon"])
             .size()
             .reset_index(name="Value")
         )
+
         color_scale = "Inferno"
 
-    peak_city = map_data.loc[map_data["Value"].idxmax(), "City"]
+    peak_city = map_data.loc[
+        map_data["Value"].idxmax(), "City"
+    ]
+
     st.info(f"📍 Peak Activity City: **{peak_city}**")
 
-    # Use scatter_geo instead of scatter_map to avoid external map-tile
-    # dependencies. This renders the India map directly in Plotly.
     fig_map = px.scatter_geo(
         map_data,
         lat="lat",
@@ -405,7 +489,11 @@ else:
         color_continuous_scale=color_scale,
         size_max=35,
         hover_name="City",
-        hover_data={"lat": False, "lon": False, "Value": True},
+        hover_data={
+            "lat": False,
+            "lon": False,
+            "Value": True
+        },
         title=f"🔥 Fraud Activity Heatmap in India ({heatmap_mode})"
     )
 
@@ -428,16 +516,238 @@ else:
 
     st.plotly_chart(fig_map, use_container_width=True)
 
-# =============================
-# Data Table
-# =============================
-with st.expander("📄 View Filtered Transactions"):
-    st.dataframe(filtered_df, use_container_width=True)
 
-# =============================
-# Footer
-# =============================
+# =====================================================
+# 12. FILTERED TRANSACTIONS DATA TABLE
+# =====================================================
+with st.expander("📄 View Filtered Transactions"):
+    st.dataframe(
+        filtered_df,
+        use_container_width=True
+    )
+
+
+# =====================================================
+# 13. LOAD TRAINED ML MODEL
+# =====================================================
+@st.cache_resource
+def load_ml_model():
+
+    base_dir = Path(__file__).resolve().parent.parent
+
+    model_file = (
+        base_dir / "models" /
+        "risk_enhanced_logistic_regression.pkl"
+    )
+
+    if not model_file.exists():
+        return None
+
+    artifact = joblib.load(model_file)
+
+    return {
+        "model": artifact["model"],
+        "threshold": artifact["threshold"],
+        "feature_set": artifact["feature_set"]
+    }
+
+
+ml_artifact = load_ml_model()
+
+
+# =====================================================
+# 14. ML-BASED FRAUD PREDICTION
+# =====================================================
 st.markdown("---")
+
+st.header("🤖 ML-Based Fraud Prediction")
+
+st.caption(
+    "Enter transaction details to estimate its fraud probability "
+    "using the trained Logistic Regression model."
+)
+
+if ml_artifact is None:
+
+    st.warning(
+        "Trained model not found. Please check the models folder "
+        "and ensure risk_enhanced_logistic_regression.pkl exists."
+    )
+
+else:
+
+    with st.expander(
+        "🔍 Predict Transaction Risk",
+        expanded=True
+    ):
+
+        with st.form("fraud_prediction_form"):
+
+            col1, col2, col3 = st.columns(3)
+
+            # Transaction details
+            with col1:
+
+                amount = st.number_input(
+                    "Transaction Amount (INR)",
+                    min_value=0.0,
+                    value=float(
+                        df["Transaction_Amount_INR"].median()
+                    ),
+                    step=100.0
+                )
+
+                transaction_type = st.selectbox(
+                    "Transaction Type",
+                    sorted(df["Transaction_Type"].unique())
+                )
+
+                city = st.selectbox(
+                    "City",
+                    sorted(df["City"].unique())
+                )
+
+                hour = st.slider(
+                    "Transaction Hour",
+                    0, 23, 12
+                )
+
+            # Device and payment details
+            with col2:
+
+                device_type = st.selectbox(
+                    "Device Type",
+                    sorted(df["Device_Type"].unique())
+                )
+
+                payment_mode = st.selectbox(
+                    "Payment Mode",
+                    sorted(df["Payment_Mode"].unique())
+                )
+
+                day = st.slider(
+                    "Day of Month",
+                    1, 31, 15
+                )
+
+                month = st.selectbox(
+                    "Transaction Month",
+                    list(range(1, 13)),
+                    index=0
+                )
+
+            # Risk score inputs
+            with col3:
+
+                ip_risk = st.slider(
+                    "IP Risk Score",
+                    0.0, 100.0, 50.0
+                )
+
+                device_risk = st.slider(
+                    "Device Risk Score",
+                    0.0, 100.0, 50.0
+                )
+
+                location_risk = st.slider(
+                    "Location Risk Score",
+                    0.0, 100.0, 50.0
+                )
+
+            predict_button = st.form_submit_button(
+                "🚨 Predict Fraud Risk",
+                use_container_width=True
+            )
+
+        # Generate prediction
+        if predict_button:
+
+            input_values = {
+                "Transaction_Amount_INR": amount,
+                "Hour": hour,
+                "Day": day,
+                "Month": month,
+                "Transaction_Type": transaction_type,
+                "City": city,
+                "Device_Type": device_type,
+                "Payment_Mode": payment_mode,
+                "IP_Risk_Score": ip_risk,
+                "Device_Risk_Score": device_risk,
+                "Location_Risk_Score": location_risk
+            }
+
+            # Preserve the exact feature order used during training.
+            input_df = pd.DataFrame(
+                [input_values],
+                columns=ml_artifact["feature_set"]
+            )
+
+            model = ml_artifact["model"]
+            threshold = ml_artifact["threshold"]
+
+            try:
+
+                fraud_class_index = list(
+                    model.classes_
+                ).index(1)
+
+                fraud_probability = model.predict_proba(
+                    input_df
+                )[0][fraud_class_index]
+
+                st.markdown("### Prediction Result")
+
+                result_col1, result_col2 = st.columns(2)
+
+                with result_col1:
+
+                    st.metric(
+                        "Estimated Fraud Probability",
+                        f"{fraud_probability * 100:.2f}%"
+                    )
+
+                with result_col2:
+
+                    st.metric(
+                        "Model Decision Threshold",
+                        f"{threshold:.2f}"
+                    )
+
+                if fraud_probability >= threshold:
+
+                    st.error("🚨 Potential Fraud Detected")
+
+                    st.write(
+                        "The model classifies this transaction "
+                        "as potentially fraudulent."
+                    )
+
+                else:
+
+                    st.success("✅ Likely Legitimate Transaction")
+
+                    st.write(
+                        "The model classifies this transaction "
+                        "as likely legitimate."
+                    )
+
+            except Exception as e:
+
+                st.error(f"Prediction failed: {e}")
+
+    st.caption(
+        "Note: This is an experimental portfolio model, not a live banking "
+        "fraud detection system. Predictions depend on the quality and "
+        "provenance of the supplied risk scores."
+    )
+
+
+# =====================================================
+# 15. DASHBOARD FOOTER
+# =====================================================
+st.markdown("---")
+
 st.markdown(
-    "✅ **Advanced Portfolio Project | Fraud Analytics, Risk Intelligence & ML-Ready Dashboard**"
+    "✅ **Advanced Portfolio Project | Fraud Analytics, "
+    "Risk Intelligence & ML-Based Prediction Dashboard**"
 )

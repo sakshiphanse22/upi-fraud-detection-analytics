@@ -1,0 +1,5 @@
+Feature_Set,Model,Threshold,Precision,Recall,F1_Score,False_Positives,Missed_Fraud
+Baseline,Logistic_Regression,0.4,0.0905109489051095,0.96875,0.16555407209612819,623,2
+Baseline,Random_Forest,0.2,0.12903225806451613,0.0625,0.08421052631578947,27,60
+Risk_Enhanced,Logistic_Regression,0.6,0.4462809917355372,0.84375,0.5837837837837838,67,10
+Risk_Enhanced,Random_Forest,0.2,0.4943820224719101,0.6875,0.5751633986928105,45,20
